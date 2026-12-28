@@ -1,17 +1,18 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        map<int,int>mp ;
-        for(int i = 0 ; i < nums.size() ; i++){
-            mp[nums[i]] = i ;
-        }
+        map<int,int> mp ;
+        int n = 0 ;
         vector<int>ans ;
-        for(int i = 0 ; i < nums.size() ; i++){
-            if(mp.find(target - nums[i])!= mp.end() and i!= mp[target - nums[i]]){
-                ans.push_back(i) ;
-                ans.push_back(mp[target - nums[i]]) ;
+        for(auto i : nums){
+            int rem = target - i ;
+            if(mp.find(rem) != mp.end()){
+                ans.push_back(n) ;
+                ans.push_back(mp[rem]) ;
                 break ;
             }
+            mp[i] = n ;
+            n++ ;
         }
         return ans ;
     }
